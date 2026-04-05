@@ -5,6 +5,7 @@ from logger import log_state,log_event
 from entities.player import Player
 from entities.asteroid import Asteroid
 from entities.asteroidfield import AsteroidField
+from entities.shot import Shot
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -17,6 +18,7 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    shots = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
@@ -24,12 +26,12 @@ def main():
     Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
+    Shot.containers = (shots, updatable, drawable)
+
     Asteroid.containers = (asteroids, updatable, drawable)
 
     AsteroidField.containers = (updatable)
     AsteroidField()
-
-    
 
     while True:
         log_state()
@@ -49,7 +51,6 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
-                
 
         # ----------------------------
 
